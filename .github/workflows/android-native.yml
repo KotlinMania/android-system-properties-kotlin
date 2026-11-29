@@ -11,26 +11,6 @@ on:
         type: string
         required: false
         default: "build-and-test"
-  workflow_dispatch:
-    inputs:
-      platform:
-        description: "Android Native 64-bit slice"
-        required: false
-        default: "all"
-        type: choice
-        options:
-          - all
-          - androidNativeArm64
-          - androidNativeX64
-      phase:
-        description: "Execution phase"
-        required: false
-        default: "build-and-test"
-        type: choice
-        options:
-          - build-and-test
-          - build-only
-          - test-only
 
 permissions:
   contents: read

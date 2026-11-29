@@ -11,26 +11,6 @@ on:
         type: string
         required: false
         default: "build-and-test"
-  workflow_dispatch:
-    inputs:
-      platform:
-        description: "Host runner for Android JVM + JNI + Emulator tests"
-        required: false
-        default: "all"
-        type: choice
-        options:
-          - all
-          - macosArm64
-          - linuxX64
-      phase:
-        description: "Execution phase"
-        required: false
-        default: "build-and-test"
-        type: choice
-        options:
-          - build-and-test
-          - build-only
-          - test-only
 
 permissions:
   contents: read
