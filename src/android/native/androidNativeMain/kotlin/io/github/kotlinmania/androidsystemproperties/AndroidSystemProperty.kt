@@ -8,6 +8,7 @@ import io.github.kotlinmania.libc.unix.dlsym
 import io.github.kotlinmania.libc.unix.linuxlike.android.PROP_VALUE_MAX
 import io.github.kotlinmania.libc.unix.linuxlike.android.RTLD_NOLOAD
 import io.github.kotlinmania.libc.unix.linuxlike.android.b64.RTLD_NOW
+import io.github.kotlinmania.rustlang.core.str.fromUtf8
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CFunction
 import kotlinx.cinterop.COpaquePointer
@@ -63,7 +64,7 @@ internal fun readAndroidSystemProperty(name: String, useCallback: Boolean = true
                 val buffer = allocArray<ByteVar>(PROP_VALUE_MAX)
                 val length = get(key, buffer)
                 if (length <= 0 || length >= PROP_VALUE_MAX) return@memScoped null
-                runCatching { buffer.readBytes(length).decodeToString(throwOnInvalidSequence = true) }.getOrNull()
+                fromUtf8(buffer.readBytes(length).map { it.toUByte() }).ok()
             }
         }
     } finally {
