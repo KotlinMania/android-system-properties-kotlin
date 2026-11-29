@@ -1,6 +1,6 @@
 # Code Port - Progress Report
 
-**Generated:** 2026-10-26
+**Generated:** 2026-11-29
 **Source:** tmp/android_system_properties/src
 **Target:** src
 
@@ -18,8 +18,8 @@
 | Missing source symbol files | 0 | 0 symbols |
 | Cheat/scoring failures | 0 | forced to 0% |
 | Total source files | 1 | 100% |
-| Target units (paired) | 7 | - |
-| Target files (total) | 7 | - |
+| Target units (paired) | 6 | - |
+| Target files (total) | 6 | - |
 | Porting progress | 0 | 0.0% (matched) |
 | Missing files | 0 | 0.0% |
 | Reexport/wiring files | 1 | consult-only |
